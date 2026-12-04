@@ -83,64 +83,68 @@
   }
 
   /* =========================================================================
-     HIGH-CONTRAST DARK-GRAY BOTTOM HORIZON GRADIENT (SUBTLY ANIMATED)
+     DARK BLACK-GRAY FLUTED GLASS AMBIENT GRADIENT (FLUTED-KIT INTERPRETATION)
      ========================================================================= */
   .ambient-bg {
     position: fixed;
-    top: -25vh;
-    left: 0;
-    right: 0;
-    bottom: 0;
+    inset: 0;
     z-index: 0;
     pointer-events: none;
     overflow: hidden;
-    background: #000000;
+    background:
+      repeating-linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.02) 0px,
+        rgba(255, 255, 255, 0.005) 10px,
+        rgba(0, 0, 0, 0.16) 24px,
+        rgba(0, 0, 0, 0.24) 26px
+      ),
+      radial-gradient(
+        ellipse 92% 72% at 50% 96%,
+        rgba(68, 72, 82, 0.28) 0%,
+        rgba(34, 36, 42, 0.16) 40%,
+        rgba(6, 6, 8, 0) 76%
+      ),
+      #030304;
   }
 
   .bottom-gradient-layer {
     position: absolute;
     inset: 0;
     opacity: 1;
-    transition: opacity 640ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition: opacity 720ms cubic-bezier(0.22, 1, 0.36, 1);
     will-change: opacity;
   }
 
   .bottom-gradient-layer.is-dimmed {
-    opacity: 0;
+    opacity: 0.38;
   }
 
-  .bottom-gradient-arc {
+  .fluted-bg-canvas {
     position: absolute;
-    left: -18%;
-    right: -18%;
-    bottom: -16vh;
-    height: 59vh;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  /* Subtle dark veil keeping central typography & scroll-reveal text crisp */
+  .fluted-readability-veil {
+    position: absolute;
+    inset: 0;
     background:
       radial-gradient(
-        ellipse 88% 78% at 50% 100%,
-        rgba(138, 142, 150, 0.25) 0%,
-        rgba(92, 95, 102, 0.15) 32%,
-        rgba(34, 36, 40, 0.065) 58%,
-        rgba(0, 0, 0, 0) 78%
+        ellipse 66% 58% at 50% 42%,
+        rgba(0, 0, 0, 0.24) 0%,
+        rgba(0, 0, 0, 0.09) 62%,
+        rgba(0, 0, 0, 0) 100%
+      ),
+      linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.22) 0%,
+        rgba(0, 0, 0, 0.06) 48%,
+        rgba(0, 0, 0, 0.02) 100%
       );
-    filter: blur(22px);
-    transform-origin: center bottom;
-  }
-
-  .bottom-gradient-edge {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 29vh;
-    background: linear-gradient(
-      to top,
-      rgba(98, 101, 108, 0.19) 0%,
-      rgba(48, 50, 55, 0.085) 34%,
-      rgba(12, 13, 15, 0.022) 66%,
-      rgba(0, 0, 0, 0) 100%
-    );
-    filter: blur(10px);
   }
 
   /* =========================================================================
@@ -839,7 +843,42 @@
     margin-top: clamp(1px, 0.45dvh, 4px);
   }
 
+  .btn-download-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .btn-download-glow {
+    position: absolute;
+    left: 50%;
+    bottom: -11px;
+    width: 118%;
+    height: 30px;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    background: radial-gradient(
+      ellipse at center,
+      rgba(255, 255, 255, 0.26) 0%,
+      rgba(190, 198, 212, 0.13) 45%,
+      rgba(0, 0, 0, 0) 76%
+    );
+    filter: blur(14px);
+    opacity: 0.72;
+    pointer-events: none;
+    transition: opacity 220ms ease, transform 220ms ease;
+    z-index: 0;
+  }
+
+  .btn-download-wrap:hover .btn-download-glow {
+    opacity: 1;
+    transform: translateX(-50%) scale(1.06);
+  }
+
   .btn-download {
+    position: relative;
+    z-index: 1;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -850,6 +889,7 @@
     background: var(--white);
     color: #000000;
     border: 1.35px solid var(--white);
+    box-shadow: 0 8px 28px rgba(255, 255, 255, 0.12);
     text-decoration: none;
     font-family: "Benzin", sans-serif;
     font-size: clamp(12.5px, 1.6dvh, 13.5px);
@@ -860,12 +900,14 @@
       transform 180ms cubic-bezier(0.22, 1.35, 0.36, 1),
       background-color 150ms ease,
       color 150ms ease,
+      box-shadow 200ms ease,
       filter 160ms ease;
   }
 
   .btn-download:hover {
     background: rgba(0, 0, 0, 0.72);
     color: var(--white);
+    box-shadow: 0 10px 34px rgba(255, 255, 255, 0.2);
     transform: translateY(-2px);
   }
 
@@ -877,11 +919,21 @@
   .mac-note {
     display: flex;
     align-items: center;
-    gap: 5.5px;
-    font-size: clamp(10px, 1.25dvh, 10.5px);
-    font-weight: 500;
-    color: var(--muted);
+    gap: 6px;
+    font-size: clamp(12px, 1.45dvh, 13px);
+    font-weight: 600;
+    color: #c8c8cf;
     letter-spacing: 0.02em;
+  }
+
+  .mac-version {
+    font-size: clamp(11px, 1.3dvh, 12px);
+    font-weight: 600;
+    color: rgba(198, 198, 206, 0.86);
+    letter-spacing: 0.025em;
+    line-height: 1.15;
+    margin-top: -1px;
+    text-transform: lowercase;
   }
 
   /* 5. EDITORIAL ABOUT SECTION BELOW HERO (SHIMMERING HEADING + PRO UX PROXIMITY) */
@@ -1557,11 +1609,11 @@
 </head>
 <body class="is-booting">
 
-<!-- HIGH-CONTRAST DARK-GRAY BOTTOM HORIZON GRADIENT -->
+<!-- DARK BLACK-GRAY FLUTED GLASS AMBIENT GRADIENT -->
 <div class="ambient-bg" aria-hidden="true">
   <div class="bottom-gradient-layer" id="bottomGradientLayer">
-    <div class="bottom-gradient-arc"></div>
-    <div class="bottom-gradient-edge"></div>
+    <canvas class="fluted-bg-canvas" id="flutedBgCanvas"></canvas>
+    <div class="fluted-readability-veil"></div>
   </div>
 </div>
 
@@ -1641,19 +1693,23 @@
 
   <!-- 4. DOWNLOAD BUTTON + MAC ONLY -->
   <section class="cta-block reveal" style="--d: 460ms">
-    <a
-      class="btn-download"
-      href="FlairWallApp.V2.zip"
-      download="FlairWallApp.V2.zip"
-    >
-      <span>завантажити</span>
-    </a>
+    <div class="btn-download-wrap">
+      <div class="btn-download-glow" aria-hidden="true"></div>
+      <a
+        class="btn-download"
+        href="FlairWallApp.V2.zip"
+        download="FlairWallApp.V2.zip"
+      >
+        <span>завантажити</span>
+      </a>
+    </div>
     <div class="mac-note">
-      <svg width="10" height="12" viewBox="0 0 14 17" fill="none" aria-hidden="true">
-        <path d="M11.67 8.95c-.02-1.88 1.54-2.79 1.61-2.83-.88-1.29-2.25-1.46-2.73-1.48-1.15-.12-2.27.69-2.86.69-.6 0-1.5-.67-2.48-.65-1.26.02-2.44.74-3.09 1.87-1.33 2.31-.34 5.71.94 7.58.63.92 1.38 1.94 2.37 1.9.96-.04 1.32-.61 2.48-.61 1.15 0 1.48.61 2.49.59 1.03-.02 1.68-.93 2.3-1.85.74-1.06 1.04-2.1 1.05-2.15-.02-.01-2.06-.79-2.08-3.06zM9.8 3.41c.52-.64.88-1.51.78-2.41-.76.03-1.7.51-2.24 1.14-.48.55-.91 1.46-.8 2.33.85.06 1.73-.43 2.26-1.06z" fill="#9A9A9E"/>
+      <svg width="11" height="13" viewBox="0 0 14 17" fill="none" aria-hidden="true">
+        <path d="M11.67 8.95c-.02-1.88 1.54-2.79 1.61-2.83-.88-1.29-2.25-1.46-2.73-1.48-1.15-.12-2.27.69-2.86.69-.6 0-1.5-.67-2.48-.65-1.26.02-2.44.74-3.09 1.87-1.33 2.31-.34 5.71.94 7.58.63.92 1.38 1.94 2.37 1.9.96-.04 1.32-.61 2.48-.61 1.15 0 1.48.61 2.49.59 1.03-.02 1.68-.93 2.3-1.85.74-1.06 1.04-2.1 1.05-2.15-.02-.01-2.06-.79-2.08-3.06zM9.8 3.41c.52-.64.88-1.51.78-2.41-.76.03-1.7.51-2.24 1.14-.48.55-.91 1.46-.8 2.33.85.06 1.73-.43 2.26-1.06z" fill="#C8C8CF"/>
       </svg>
       <span>доступно тільки на mac</span>
     </div>
+    <div class="mac-version">(version 2 november 26)</div>
   </section>
 
 </main>
@@ -2957,6 +3013,262 @@
   window.addEventListener("resize", syncBottomGradientFade, { passive: true });
   window.addEventListener("load", syncBottomGradientFade, { passive: true });
   syncBottomGradientFade();
+
+  // =========================================================================
+  // 5C. DARK BLACK-GRAY FLUTED GLASS WEBGL2 BACKGROUND (FLUTED-KIT ADAPTATION)
+  // =========================================================================
+  (function initFlutedDarkGradient() {
+    const canvas = document.getElementById("flutedBgCanvas");
+    if (!canvas) return;
+    const gl = canvas.getContext("webgl2", {
+      antialias: false,
+      premultipliedAlpha: false,
+      powerPreference: "low-power"
+    });
+    if (!gl) return;
+
+    const VS = `#version 300 es
+    in vec2 aP;
+    out vec2 vL;
+    void main() {
+      vL = aP;
+      gl_Position = vec4(aP.x * 2.0 - 1.0, 1.0 - aP.y * 2.0, 0.0, 1.0);
+    }`;
+
+    const FS = `#version 300 es
+    precision highp float;
+    in vec2 vL;
+    out vec4 o;
+    uniform vec2 uS;
+    uniform float uP;
+    uniform float uF;
+    uniform float uScroll;
+    uniform vec2 uMouse;
+    uniform float uMousePow;
+    uniform vec2 uClick;
+    uniform float uClickPow;
+    uniform vec3 uBg;
+    uniform vec3 uC1;
+    uniform vec3 uC2;
+
+    float g(vec2 d, vec2 s) {
+      d /= s;
+      return exp(-dot(d, d));
+    }
+
+    vec3 field(vec2 q) {
+      float p = uP;
+      float sc = uScroll * 0.14;
+      float asp = uS.x / max(1.0, uS.y);
+
+      // 1) Deeper dark-gray horizon wave concentrated toward the lower viewport
+      float waveY = 0.85 + sin(q.x * 3.6 - p * 1.0) * 0.065 + sin(q.x * 1.9 + p * 0.5) * 0.035;
+      float lowWave = g(vec2(0.0, q.y - waveY), vec2(1.0, 0.25)) * 0.56
+                    + g(vec2(0.0, q.y - (waveY - 0.19)), vec2(1.0, 0.16)) * 0.16;
+
+      // 2) Very subtle dark charcoal mist across flanks
+      float mistY = 0.44 + sin(p + sc) * 0.11;
+      float mist = g(vec2((q.x - 0.5) * 0.62, q.y - mistY), vec2(0.58, 0.19)) * 0.15
+                 + g(q - vec2(0.24 + cos(p * 0.5) * 0.14, 0.66 - sc * 0.3), vec2(0.32, 0.26)) * 0.18
+                 + g(q - vec2(0.78 - sin(p * 0.5) * 0.14, 0.60 + sc * 0.25), vec2(0.32, 0.26)) * 0.17;
+
+      // 3) Brighter cursor-following light & click bloom refracted through the fluted glass
+      vec2 md = (q - uMouse) * vec2(asp, 1.0);
+      float cursorGlow = g(md, vec2(0.25, 0.23)) * 0.72 * uMousePow;
+
+      vec2 cd = (q - uClick) * vec2(asp, 1.0);
+      float clickRad = mix(0.36, 0.11, uClickPow);
+      float clickGlow = g(cd, vec2(clickRad, clickRad)) * 0.95 * uClickPow;
+
+      float centerDist = abs(q.x - 0.5) * 2.0;
+      float textGuard = mix(0.62, 1.0, smoothstep(0.15, 0.95, centerDist));
+      float amb = lowWave * mix(0.80, 1.0, smoothstep(0.55, 0.95, q.y)) + mist * textGuard;
+      float inter = clamp(cursorGlow + clickGlow, 0.0, 1.25);
+
+      float m = clamp(smoothstep(0.22, 0.96, q.y) * 0.78 + 0.18 * sin(p + q.x * 2.4), 0.0, 1.0);
+      return vec3(clamp(amb, 0.0, 0.85), m, inter);
+    }
+
+    void main() {
+      vec2 px = vL * uS;
+      // Fluted glass: each vertical rib acts as a cylindrical lens refracting light behind it
+      float P = uF;
+      float k = floor(px.x / P);
+      float f = fract(px.x / P) - 0.5;
+      float sx = (k + 0.5) * P - f * P * 2.6;
+      vec2 q = vec2(sx, px.y) / uS;
+
+      vec3 F = field(q);
+      float core = 1.0 - smoothstep(0.18, 0.50, abs(f));
+      float groove = smoothstep(0.39, 0.50, abs(f));
+
+      float rib = 0.36 + 0.64 * core;
+      float aAmb = F.x * rib;
+      float aInt = F.z * rib;
+
+      vec3 lc = mix(uC2, uC1, F.y);
+      vec3 c = mix(uBg, lc, clamp(aAmb, 0.0, 0.78));
+
+      // Brighter cool silver-gray interactive highlight for cursor & click
+      vec3 cursorCol = vec3(0.58, 0.61, 0.68);
+      c = mix(c, cursorCol, clamp(aInt * 0.78, 0.0, 0.78));
+
+      float totalF = clamp(F.x + F.z, 0.0, 1.3);
+      // Groove shadow & crisp monochrome glass edge glint
+      c = mix(c, c * 0.48 + uBg * 0.28, groove * clamp(totalF * 1.35, 0.0, 1.0) * 0.84);
+      c += vec3(0.90, 0.92, 0.96) * (0.055 * F.x + 0.115 * F.z) * (1.0 - smoothstep(-0.50, -0.35, f)) * step(f, 0.0);
+      c = mix(c, c * 0.90, groove * 0.55);
+
+      o = vec4(c, 1.0);
+    }`;
+
+    function compile(type, src) {
+      const sh = gl.createShader(type);
+      gl.shaderSource(sh, src);
+      gl.compileShader(sh);
+      return sh;
+    }
+
+    const pr = gl.createProgram();
+    gl.attachShader(pr, compile(gl.VERTEX_SHADER, VS));
+    gl.attachShader(pr, compile(gl.FRAGMENT_SHADER, FS));
+    gl.linkProgram(pr);
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return;
+    gl.useProgram(pr);
+
+    const vb = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, vb);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(pr, "aP");
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+
+    const U = {};
+    ["uS", "uP", "uF", "uScroll", "uMouse", "uMousePow", "uClick", "uClickPow", "uBg", "uC1", "uC2"].forEach((n) => {
+      U[n] = gl.getUniformLocation(pr, n);
+    });
+
+    const hex = (h) => {
+      const n = parseInt(h.slice(1), 16);
+      return [(n >> 16) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255];
+    };
+    const BG = hex("#010102");
+    const C1 = hex("#363942");
+    const C2 = hex("#17181D");
+    const LOOP = 18;
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    let Q = 1, gN = 0, gA = 0, gL = 0, gS = 0;
+    let curDpr = 1;
+    let scrollNorm = 0;
+    let smoothScroll = 0;
+
+    let mouseTx = 0.5, mouseTy = 0.5, mouseX = 0.5, mouseY = 0.5;
+    let mousePowT = 0, mousePow = 0;
+    let clickX = 0.5, clickY = 0.5, clickPow = 0;
+
+    window.addEventListener("pointermove", (e) => {
+      const w = Math.max(1, window.innerWidth);
+      const h = Math.max(1, window.innerHeight);
+      mouseTx = Math.max(0, Math.min(1, e.clientX / w));
+      mouseTy = Math.max(0, Math.min(1, e.clientY / h));
+      mousePowT = 1;
+    }, { passive: true });
+
+    document.addEventListener("pointerleave", () => {
+      mousePowT = 0;
+    }, { passive: true });
+
+    window.addEventListener("pointerdown", (e) => {
+      const w = Math.max(1, window.innerWidth);
+      const h = Math.max(1, window.innerHeight);
+      clickX = Math.max(0, Math.min(1, e.clientX / w));
+      clickY = Math.max(0, Math.min(1, e.clientY / h));
+      mouseTx = clickX;
+      mouseTy = clickY;
+      clickPow = 1;
+    }, { passive: true });
+
+    function updateScrollNorm() {
+      const maxS = Math.max(1, (document.documentElement.scrollHeight || 1) - (window.innerHeight || 1));
+      scrollNorm = Math.max(0, Math.min(1, (window.scrollY || 0) / maxS));
+    }
+    window.addEventListener("scroll", updateScrollNorm, { passive: true });
+    updateScrollNorm();
+
+    function resize() {
+      const dpr = Math.min(1.75, window.devicePixelRatio || 1) * Q;
+      const w = Math.max(1, Math.round(window.innerWidth * dpr));
+      const h = Math.max(1, Math.round(window.innerHeight * dpr));
+      if (canvas.width !== w || canvas.height !== h) {
+        canvas.width = w;
+        canvas.height = h;
+      }
+      curDpr = dpr;
+    }
+    resize();
+    window.addEventListener("resize", resize, { passive: true });
+
+    const gov = (now) => {
+      if (!gS) gS = now;
+      const d = now - gL;
+      gL = now;
+      if (now - gS < 1800) return false;
+      if (d > 0 && d < 1500) { gA += d; gN++; }
+      if (gN < 45 && gA < 1500) return false;
+      const avg = gA / gN;
+      gN = gA = 0;
+      if (avg > 45 && Q > 0.65) {
+        Q = Math.max(0.65, Q * 0.85);
+        return true;
+      }
+      return false;
+    };
+
+    let last = performance.now();
+    let t = 0;
+
+    function render(p) {
+      const flutePx = window.innerWidth < 680 ? 18 : 26;
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.uniform2f(U.uS, canvas.width, canvas.height);
+      gl.uniform1f(U.uP, p);
+      gl.uniform1f(U.uF, flutePx * curDpr);
+      gl.uniform1f(U.uScroll, smoothScroll);
+      gl.uniform2f(U.uMouse, mouseX, mouseY);
+      gl.uniform1f(U.uMousePow, mousePow);
+      gl.uniform2f(U.uClick, clickX, clickY);
+      gl.uniform1f(U.uClickPow, clickPow);
+      gl.uniform3fv(U.uBg, BG);
+      gl.uniform3fv(U.uC1, C1);
+      gl.uniform3fv(U.uC2, C2);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    }
+
+    function frame(now) {
+      if (!document.hidden) {
+        const dt = Math.min(0.05, (now - last) / 1000);
+        if (gov(now)) resize();
+        if (!reduce) t += dt;
+        smoothScroll += (scrollNorm - smoothScroll) * Math.min(1, dt * 4);
+        mouseX += (mouseTx - mouseX) * Math.min(1, dt * 7);
+        mouseY += (mouseTy - mouseY) * Math.min(1, dt * 7);
+        mousePow += (mousePowT - mousePow) * Math.min(1, dt * 3.5);
+        if (clickPow > 0.001) {
+          clickPow *= Math.exp(-dt * 2.6);
+        } else {
+          clickPow = 0;
+        }
+        const p = ((t % LOOP) / LOOP) * Math.PI * 2;
+        render(p);
+      }
+      last = now;
+      if (!reduce) requestAnimationFrame(frame);
+    }
+
+    render(0);
+    if (!reduce) requestAnimationFrame(frame);
+  })();
 
   // =========================================================================
   // 6. INFINITE BLACK PIXELATED FLAIR WALL LOGO MARQUEE DIVIDER
