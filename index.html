@@ -83,68 +83,83 @@
   }
 
   /* =========================================================================
-     DARK BLACK-GRAY FLUTED GLASS AMBIENT GRADIENT (FLUTED-KIT INTERPRETATION)
+     DARK-GRAY BOTTOM HORIZON GRADIENT (+20% STRONGER, INERTIAL SCROLL GLOW)
      ========================================================================= */
   .ambient-bg {
     position: fixed;
-    inset: 0;
+    top: -25vh;
+    left: 0;
+    right: 0;
+    bottom: 0;
     z-index: 0;
     pointer-events: none;
     overflow: hidden;
-    background:
-      repeating-linear-gradient(
-        90deg,
-        rgba(255, 255, 255, 0.02) 0px,
-        rgba(255, 255, 255, 0.005) 10px,
-        rgba(0, 0, 0, 0.16) 24px,
-        rgba(0, 0, 0, 0.24) 26px
-      ),
-      radial-gradient(
-        ellipse 92% 72% at 50% 96%,
-        rgba(68, 72, 82, 0.28) 0%,
-        rgba(34, 36, 42, 0.16) 40%,
-        rgba(6, 6, 8, 0) 76%
-      ),
-      #030304;
+    background: #000000;
   }
 
   .bottom-gradient-layer {
     position: absolute;
     inset: 0;
     opacity: 1;
-    transition: opacity 720ms cubic-bezier(0.22, 1, 0.36, 1);
     will-change: opacity;
   }
 
-  .bottom-gradient-layer.is-dimmed {
-    opacity: 0.38;
-  }
-
-  .fluted-bg-canvas {
+  .bottom-gradient-arc {
     position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    display: block;
-  }
-
-  /* Subtle dark veil keeping central typography & scroll-reveal text crisp */
-  .fluted-readability-veil {
-    position: absolute;
-    inset: 0;
+    left: -18%;
+    right: -18%;
+    bottom: -16vh;
+    height: 59vh;
     background:
       radial-gradient(
-        ellipse 66% 58% at 50% 42%,
-        rgba(0, 0, 0, 0.24) 0%,
-        rgba(0, 0, 0, 0.09) 62%,
-        rgba(0, 0, 0, 0) 100%
-      ),
-      linear-gradient(
-        to bottom,
-        rgba(0, 0, 0, 0.22) 0%,
-        rgba(0, 0, 0, 0.06) 48%,
-        rgba(0, 0, 0, 0.02) 100%
+        ellipse 88% 78% at 50% 100%,
+        rgba(138, 142, 150, 0.30) 0%,
+        rgba(92, 95, 102, 0.18) 32%,
+        rgba(34, 36, 40, 0.078) 58%,
+        rgba(0, 0, 0, 0) 78%
       );
+    filter: blur(22px) brightness(calc(1 + var(--scroll-glow, 0) * 0.22));
+    transform-origin: center bottom;
+    transform: translate3d(0, calc(var(--scroll-glow, 0) * -6px), 0) scaleY(calc(1 + var(--scroll-glow, 0) * 0.045));
+    will-change: transform, filter;
+  }
+
+  .bottom-gradient-edge {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 29vh;
+    background: linear-gradient(
+      to top,
+      rgba(98, 101, 108, 0.228) 0%,
+      rgba(48, 50, 55, 0.102) 34%,
+      rgba(12, 13, 15, 0.026) 66%,
+      rgba(0, 0, 0, 0) 100%
+    );
+    filter: blur(10px) brightness(calc(1 + var(--scroll-glow, 0) * 0.18));
+    will-change: filter;
+  }
+
+  .cursor-ambient-glow {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 440px;
+    height: 440px;
+    border-radius: 50%;
+    pointer-events: none;
+    background: radial-gradient(
+      circle at center,
+      rgba(220, 228, 242, 0.11) 0%,
+      rgba(168, 178, 196, 0.052) 34%,
+      rgba(110, 118, 134, 0.016) 62%,
+      rgba(0, 0, 0, 0) 78%
+    );
+    filter: blur(26px);
+    opacity: 0;
+    transform: translate3d(-9999px, -9999px, 0);
+    will-change: transform, opacity;
   }
 
   /* =========================================================================
@@ -648,7 +663,7 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: clamp(4px, 0.75dvh, 7px);
+    gap: clamp(4.6px, 0.86dvh, 8px);
   }
 
   .title-stage {
@@ -738,10 +753,10 @@
 
   .subtitle {
     font-family: "Benzin", -apple-system, BlinkMacSystemFont, sans-serif;
-    font-size: clamp(11.5px, min(1.3vw, 1.65dvh), 13.5px);
+    font-size: clamp(13.2px, min(1.5vw, 1.9dvh), 15.5px);
     font-weight: 500;
     line-height: 1.45;
-    letter-spacing: 0.01em;
+    letter-spacing: 0.0115em;
     color: #e6e6e6;
     text-transform: none;
     text-align: center;
@@ -1238,19 +1253,19 @@
   }
 
   .features-video-wrap {
-    margin-top: clamp(44px, 5.8vh, 64px);
+    margin-top: clamp(50px, 6.6vh, 74px);
   }
 
   .features-video-label {
     font-family: "Benzin", -apple-system, BlinkMacSystemFont, sans-serif;
     font-weight: 400;
-    font-size: clamp(10.5px, 1.05vw, 12px);
-    letter-spacing: 0.04em;
+    font-size: clamp(12.1px, 1.21vw, 13.8px);
+    letter-spacing: 0.046em;
     color: #8c8c96;
     text-align: center;
     text-transform: lowercase;
     line-height: 1.3;
-    margin-bottom: 2px;
+    margin-bottom: 4px;
   }
 
   .feature-card-stage {
@@ -1609,12 +1624,13 @@
 </head>
 <body class="is-booting">
 
-<!-- DARK BLACK-GRAY FLUTED GLASS AMBIENT GRADIENT -->
+<!-- DARK-GRAY BOTTOM HORIZON GRADIENT + SOFT CURSOR GLOW -->
 <div class="ambient-bg" aria-hidden="true">
   <div class="bottom-gradient-layer" id="bottomGradientLayer">
-    <canvas class="fluted-bg-canvas" id="flutedBgCanvas"></canvas>
-    <div class="fluted-readability-veil"></div>
+    <div class="bottom-gradient-arc" id="bottomGradientArc"></div>
+    <div class="bottom-gradient-edge" id="bottomGradientEdge"></div>
   </div>
+  <div class="cursor-ambient-glow" id="cursorAmbientGlow"></div>
 </div>
 
 <!-- SMOOTH BOOT LOADING SCREEN WITH PULSING WHITE FLAIR SVG ICON -->
@@ -2997,181 +3013,69 @@
   }
 
   // =========================================================================
-  // 5B. FADE OUT BOTTOM WHITE GRADIENT AT VERY BOTTOM, FADE BACK IN ON SCROLL UP
+  // 5B. PROGRESSIVE BOTTOM GRADIENT FADE, INERTIAL SCROLL GLOW & CURSOR GLOW
   // =========================================================================
-  const bottomGradientLayer = document.getElementById("bottomGradientLayer");
-  function syncBottomGradientFade() {
-    if (!bottomGradientLayer) return;
-    const scrollY = window.scrollY || window.pageYOffset || 0;
-    const vh = window.innerHeight || 800;
-    const docH = document.documentElement.scrollHeight || 0;
-    const distFromBottom = docH - (scrollY + vh);
-    const atBottom = docH > vh + 120 && distFromBottom <= 72;
-    bottomGradientLayer.classList.toggle("is-dimmed", atBottom);
-  }
-  window.addEventListener("scroll", syncBottomGradientFade, { passive: true });
-  window.addEventListener("resize", syncBottomGradientFade, { passive: true });
-  window.addEventListener("load", syncBottomGradientFade, { passive: true });
-  syncBottomGradientFade();
-
-  // =========================================================================
-  // 5C. DARK BLACK-GRAY FLUTED GLASS WEBGL2 BACKGROUND (FLUTED-KIT ADAPTATION)
-  // =========================================================================
-  (function initFlutedDarkGradient() {
-    const canvas = document.getElementById("flutedBgCanvas");
-    if (!canvas) return;
-    const gl = canvas.getContext("webgl2", {
-      antialias: false,
-      premultipliedAlpha: false,
-      powerPreference: "low-power"
-    });
-    if (!gl) return;
-
-    const VS = `#version 300 es
-    in vec2 aP;
-    out vec2 vL;
-    void main() {
-      vL = aP;
-      gl_Position = vec4(aP.x * 2.0 - 1.0, 1.0 - aP.y * 2.0, 0.0, 1.0);
-    }`;
-
-    const FS = `#version 300 es
-    precision highp float;
-    in vec2 vL;
-    out vec4 o;
-    uniform vec2 uS;
-    uniform float uP;
-    uniform float uF;
-    uniform float uScroll;
-    uniform vec2 uMouse;
-    uniform float uMousePow;
-    uniform vec2 uClick;
-    uniform float uClickPow;
-    uniform vec3 uBg;
-    uniform vec3 uC1;
-    uniform vec3 uC2;
-
-    float g(vec2 d, vec2 s) {
-      d /= s;
-      return exp(-dot(d, d));
-    }
-
-    vec3 field(vec2 q) {
-      float p = uP;
-      float sc = uScroll * 0.14;
-      float asp = uS.x / max(1.0, uS.y);
-
-      // 1) Deeper dark-gray horizon wave concentrated toward the lower viewport
-      float waveY = 0.85 + sin(q.x * 3.6 - p * 1.0) * 0.065 + sin(q.x * 1.9 + p * 0.5) * 0.035;
-      float lowWave = g(vec2(0.0, q.y - waveY), vec2(1.0, 0.25)) * 0.56
-                    + g(vec2(0.0, q.y - (waveY - 0.19)), vec2(1.0, 0.16)) * 0.16;
-
-      // 2) Very subtle dark charcoal mist across flanks
-      float mistY = 0.44 + sin(p + sc) * 0.11;
-      float mist = g(vec2((q.x - 0.5) * 0.62, q.y - mistY), vec2(0.58, 0.19)) * 0.15
-                 + g(q - vec2(0.24 + cos(p * 0.5) * 0.14, 0.66 - sc * 0.3), vec2(0.32, 0.26)) * 0.18
-                 + g(q - vec2(0.78 - sin(p * 0.5) * 0.14, 0.60 + sc * 0.25), vec2(0.32, 0.26)) * 0.17;
-
-      // 3) Brighter cursor-following light & click bloom refracted through the fluted glass
-      vec2 md = (q - uMouse) * vec2(asp, 1.0);
-      float cursorGlow = g(md, vec2(0.25, 0.23)) * 0.72 * uMousePow;
-
-      vec2 cd = (q - uClick) * vec2(asp, 1.0);
-      float clickRad = mix(0.36, 0.11, uClickPow);
-      float clickGlow = g(cd, vec2(clickRad, clickRad)) * 0.95 * uClickPow;
-
-      float centerDist = abs(q.x - 0.5) * 2.0;
-      float textGuard = mix(0.62, 1.0, smoothstep(0.15, 0.95, centerDist));
-      float amb = lowWave * mix(0.80, 1.0, smoothstep(0.55, 0.95, q.y)) + mist * textGuard;
-      float inter = clamp(cursorGlow + clickGlow, 0.0, 1.25);
-
-      float m = clamp(smoothstep(0.22, 0.96, q.y) * 0.78 + 0.18 * sin(p + q.x * 2.4), 0.0, 1.0);
-      return vec3(clamp(amb, 0.0, 0.85), m, inter);
-    }
-
-    void main() {
-      vec2 px = vL * uS;
-      // Fluted glass: each vertical rib acts as a cylindrical lens refracting light behind it
-      float P = uF;
-      float k = floor(px.x / P);
-      float f = fract(px.x / P) - 0.5;
-      float sx = (k + 0.5) * P - f * P * 2.6;
-      vec2 q = vec2(sx, px.y) / uS;
-
-      vec3 F = field(q);
-      float core = 1.0 - smoothstep(0.18, 0.50, abs(f));
-      float groove = smoothstep(0.39, 0.50, abs(f));
-
-      float rib = 0.36 + 0.64 * core;
-      float aAmb = F.x * rib;
-      float aInt = F.z * rib;
-
-      vec3 lc = mix(uC2, uC1, F.y);
-      vec3 c = mix(uBg, lc, clamp(aAmb, 0.0, 0.78));
-
-      // Brighter cool silver-gray interactive highlight for cursor & click
-      vec3 cursorCol = vec3(0.58, 0.61, 0.68);
-      c = mix(c, cursorCol, clamp(aInt * 0.78, 0.0, 0.78));
-
-      float totalF = clamp(F.x + F.z, 0.0, 1.3);
-      // Groove shadow & crisp monochrome glass edge glint
-      c = mix(c, c * 0.48 + uBg * 0.28, groove * clamp(totalF * 1.35, 0.0, 1.0) * 0.84);
-      c += vec3(0.90, 0.92, 0.96) * (0.055 * F.x + 0.115 * F.z) * (1.0 - smoothstep(-0.50, -0.35, f)) * step(f, 0.0);
-      c = mix(c, c * 0.90, groove * 0.55);
-
-      o = vec4(c, 1.0);
-    }`;
-
-    function compile(type, src) {
-      const sh = gl.createShader(type);
-      gl.shaderSource(sh, src);
-      gl.compileShader(sh);
-      return sh;
-    }
-
-    const pr = gl.createProgram();
-    gl.attachShader(pr, compile(gl.VERTEX_SHADER, VS));
-    gl.attachShader(pr, compile(gl.FRAGMENT_SHADER, FS));
-    gl.linkProgram(pr);
-    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return;
-    gl.useProgram(pr);
-
-    const vb = gl.createBuffer();
-    gl.bindBuffer(gl.ARRAY_BUFFER, vb);
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]), gl.STATIC_DRAW);
-    const loc = gl.getAttribLocation(pr, "aP");
-    gl.enableVertexAttribArray(loc);
-    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-
-    const U = {};
-    ["uS", "uP", "uF", "uScroll", "uMouse", "uMousePow", "uClick", "uClickPow", "uBg", "uC1", "uC2"].forEach((n) => {
-      U[n] = gl.getUniformLocation(pr, n);
-    });
-
-    const hex = (h) => {
-      const n = parseInt(h.slice(1), 16);
-      return [(n >> 16) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255];
-    };
-    const BG = hex("#010102");
-    const C1 = hex("#363942");
-    const C2 = hex("#17181D");
-    const LOOP = 18;
+  (function initAmbientGradientAndCursor() {
+    const bottomLayer = document.getElementById("bottomGradientLayer");
+    const cursorGlowEl = document.getElementById("cursorAmbientGlow");
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    let Q = 1, gN = 0, gA = 0, gL = 0, gS = 0;
-    let curDpr = 1;
-    let scrollNorm = 0;
-    let smoothScroll = 0;
+    let lastScrollY = window.scrollY || window.pageYOffset || 0;
+    let targetFade = 1;
+    let currentFade = 1;
+    let scrollEnergy = 0;
+    let scrollGlow = 0;
 
-    let mouseTx = 0.5, mouseTy = 0.5, mouseX = 0.5, mouseY = 0.5;
+    let mouseTx = -9999, mouseTy = -9999;
+    let mouseX = -9999, mouseY = -9999;
+    let mouseInit = false;
     let mousePowT = 0, mousePow = 0;
-    let clickX = 0.5, clickY = 0.5, clickPow = 0;
+    let clickGlow = 0;
+
+    function computeTargetFade() {
+      const scrollY = window.scrollY || window.pageYOffset || 0;
+      const vh = window.innerHeight || 800;
+      const docH = document.documentElement.scrollHeight || 0;
+      if (docH <= vh + 120) {
+        targetFade = 1;
+        return;
+      }
+      const distFromBottom = Math.max(0, docH - (scrollY + vh));
+      const fadeZone = Math.min(480, Math.max(240, vh * 0.55));
+      const lin = Math.max(0, Math.min(1, distFromBottom / fadeZone));
+      targetFade = lin * lin * (3 - 2 * lin);
+    }
+
+    window.addEventListener("scroll", () => {
+      const sy = window.scrollY || window.pageYOffset || 0;
+      const dy = Math.abs(sy - lastScrollY);
+      lastScrollY = sy;
+      if (!reduce) {
+        scrollEnergy = Math.min(1, scrollEnergy + dy * 0.0042);
+      }
+      computeTargetFade();
+      if (reduce && bottomLayer) {
+        currentFade = targetFade;
+        bottomLayer.style.opacity = currentFade.toFixed(4);
+      }
+    }, { passive: true });
+
+    window.addEventListener("resize", computeTargetFade, { passive: true });
+    window.addEventListener("load", computeTargetFade, { passive: true });
+    computeTargetFade();
+    currentFade = targetFade;
+    if (bottomLayer) {
+      bottomLayer.style.opacity = currentFade.toFixed(4);
+    }
 
     window.addEventListener("pointermove", (e) => {
-      const w = Math.max(1, window.innerWidth);
-      const h = Math.max(1, window.innerHeight);
-      mouseTx = Math.max(0, Math.min(1, e.clientX / w));
-      mouseTy = Math.max(0, Math.min(1, e.clientY / h));
+      mouseTx = e.clientX;
+      mouseTy = e.clientY;
+      if (!mouseInit) {
+        mouseX = mouseTx;
+        mouseY = mouseTy;
+        mouseInit = true;
+      }
       mousePowT = 1;
     }, { passive: true });
 
@@ -3180,94 +3084,55 @@
     }, { passive: true });
 
     window.addEventListener("pointerdown", (e) => {
-      const w = Math.max(1, window.innerWidth);
-      const h = Math.max(1, window.innerHeight);
-      clickX = Math.max(0, Math.min(1, e.clientX / w));
-      clickY = Math.max(0, Math.min(1, e.clientY / h));
-      mouseTx = clickX;
-      mouseTy = clickY;
-      clickPow = 1;
+      mouseTx = e.clientX;
+      mouseTy = e.clientY;
+      if (!mouseInit) {
+        mouseX = mouseTx;
+        mouseY = mouseTy;
+        mouseInit = true;
+      }
+      mousePowT = 1;
+      clickGlow = 1;
     }, { passive: true });
 
-    function updateScrollNorm() {
-      const maxS = Math.max(1, (document.documentElement.scrollHeight || 1) - (window.innerHeight || 1));
-      scrollNorm = Math.max(0, Math.min(1, (window.scrollY || 0) / maxS));
-    }
-    window.addEventListener("scroll", updateScrollNorm, { passive: true });
-    updateScrollNorm();
+    let lastTs = performance.now();
 
-    function resize() {
-      const dpr = Math.min(1.75, window.devicePixelRatio || 1) * Q;
-      const w = Math.max(1, Math.round(window.innerWidth * dpr));
-      const h = Math.max(1, Math.round(window.innerHeight * dpr));
-      if (canvas.width !== w || canvas.height !== h) {
-        canvas.width = w;
-        canvas.height = h;
-      }
-      curDpr = dpr;
-    }
-    resize();
-    window.addEventListener("resize", resize, { passive: true });
-
-    const gov = (now) => {
-      if (!gS) gS = now;
-      const d = now - gL;
-      gL = now;
-      if (now - gS < 1800) return false;
-      if (d > 0 && d < 1500) { gA += d; gN++; }
-      if (gN < 45 && gA < 1500) return false;
-      const avg = gA / gN;
-      gN = gA = 0;
-      if (avg > 45 && Q > 0.65) {
-        Q = Math.max(0.65, Q * 0.85);
-        return true;
-      }
-      return false;
-    };
-
-    let last = performance.now();
-    let t = 0;
-
-    function render(p) {
-      const flutePx = window.innerWidth < 680 ? 18 : 26;
-      gl.viewport(0, 0, canvas.width, canvas.height);
-      gl.uniform2f(U.uS, canvas.width, canvas.height);
-      gl.uniform1f(U.uP, p);
-      gl.uniform1f(U.uF, flutePx * curDpr);
-      gl.uniform1f(U.uScroll, smoothScroll);
-      gl.uniform2f(U.uMouse, mouseX, mouseY);
-      gl.uniform1f(U.uMousePow, mousePow);
-      gl.uniform2f(U.uClick, clickX, clickY);
-      gl.uniform1f(U.uClickPow, clickPow);
-      gl.uniform3fv(U.uBg, BG);
-      gl.uniform3fv(U.uC1, C1);
-      gl.uniform3fv(U.uC2, C2);
-      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-    }
-
-    function frame(now) {
+    function tickAmbient(now) {
       if (!document.hidden) {
-        const dt = Math.min(0.05, (now - last) / 1000);
-        if (gov(now)) resize();
-        if (!reduce) t += dt;
-        smoothScroll += (scrollNorm - smoothScroll) * Math.min(1, dt * 4);
-        mouseX += (mouseTx - mouseX) * Math.min(1, dt * 7);
-        mouseY += (mouseTy - mouseY) * Math.min(1, dt * 7);
-        mousePow += (mousePowT - mousePow) * Math.min(1, dt * 3.5);
-        if (clickPow > 0.001) {
-          clickPow *= Math.exp(-dt * 2.6);
-        } else {
-          clickPow = 0;
+        const dt = Math.min(0.05, (now - lastTs) / 1000);
+
+        currentFade += (targetFade - currentFade) * Math.min(1, dt * 6.5);
+        scrollGlow += (scrollEnergy - scrollGlow) * Math.min(1, dt * 5.2);
+        scrollEnergy *= Math.exp(-dt * 3.4);
+        if (scrollEnergy < 0.0005) scrollEnergy = 0;
+        if (scrollGlow < 0.0005) scrollGlow = 0;
+
+        if (bottomLayer) {
+          bottomLayer.style.opacity = currentFade.toFixed(4);
+          bottomLayer.style.setProperty("--scroll-glow", scrollGlow.toFixed(4));
         }
-        const p = ((t % LOOP) / LOOP) * Math.PI * 2;
-        render(p);
+
+        if (cursorGlowEl && mouseInit) {
+          mouseX += (mouseTx - mouseX) * Math.min(1, dt * 8.5);
+          mouseY += (mouseTy - mouseY) * Math.min(1, dt * 8.5);
+          mousePow += (mousePowT - mousePow) * Math.min(1, dt * 4.5);
+          if (clickGlow > 0.001) {
+            clickGlow *= Math.exp(-dt * 3.2);
+          } else {
+            clickGlow = 0;
+          }
+          const scale = 1 + clickGlow * 0.16;
+          const opacity = mousePow * (0.86 + clickGlow * 0.14);
+          cursorGlowEl.style.opacity = opacity.toFixed(4);
+          cursorGlowEl.style.transform =
+            "translate3d(" + (mouseX - 220).toFixed(1) + "px," + (mouseY - 220).toFixed(1) + "px,0) scale(" + scale.toFixed(3) + ")";
+        }
       }
-      last = now;
-      if (!reduce) requestAnimationFrame(frame);
+      lastTs = now;
+      if (!reduce) requestAnimationFrame(tickAmbient);
     }
 
-    render(0);
-    if (!reduce) requestAnimationFrame(frame);
+    if (!reduce) requestAnimationFrame(tickAmbient);
   })();
 
   // =========================================================================
